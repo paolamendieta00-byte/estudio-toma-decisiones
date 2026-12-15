@@ -1,0 +1,36 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Cuestionario final</h2>
+<div class="lbl">Edad</div>
+<input type="number" name="edad" id="edad" min="15" max="99" inputmode="numeric" style="width:130px" aria-label="Edad">
+<div class="lbl">Carrera</div>
+<input type="text" name="carrera" id="carrera" style="width:100%;max-width:420px" aria-label="Carrera">
+<div class="lbl">Semestre</div>
+<input type="number" name="semestre" id="semestre" min="1" max="20" inputmode="numeric" style="width:130px" aria-label="Semestre">
+<div class="q">¿En qué medida cree que el resultado del torneo se debió a su habilidad para sumar? (1 = nada, 5 = totalmente)</div>
+<div class="scale">
+<label class="opt"><input type="radio" name="atrib_habilidad" value="1"><span>1</span></label><label class="opt"><input type="radio" name="atrib_habilidad" value="2"><span>2</span></label><label class="opt"><input type="radio" name="atrib_habilidad" value="3"><span>3</span></label><label class="opt"><input type="radio" name="atrib_habilidad" value="4"><span>4</span></label><label class="opt"><input type="radio" name="atrib_habilidad" value="5"><span>5</span></label>
+</div>
+<div class="q">¿Por cuántas sumas recuerda haber ganado o perdido el torneo?</div>
+<label class="opt"><input type="radio" name="margen_recordado" value="gane"><span>Gané</span></label>
+<label class="opt"><input type="radio" name="margen_recordado" value="perdi"><span>Perdí</span></label>
+<label class="opt"><input type="radio" name="margen_recordado" value="empate"><span>Empatamos</span></label>
+<label class="opt"><input type="radio" name="margen_recordado" value="no"><span>No vi esa información o no la recuerdo</span></label>
+<input type="number" name="margen_recordado_num" id="mn" min="0" max="99" inputmode="numeric" placeholder="Número de sumas" style="width:220px;margin-top:8px" aria-label="Número de sumas">
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Enviar</button></div>
+</div></div>
+<script>
+conBoton(()=>{
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('edad')||!g('carrera')||!g('semestre'))return 'Complete edad, carrera y semestre.';
+  if(!val('atrib_habilidad'))return 'Responda la pregunta sobre el resultado.';
+  const m=val('margen_recordado');
+  if(!m)return 'Responda la última pregunta.';
+  if((m==='gane'||m==='perdi')&&g('mn')==='')return 'Indique por cuántas sumas.';
+  return '';
+});
+</script>
+{{ endblock }}

@@ -1,0 +1,22 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Ronda 1: pago por pieza</h2>
+<p>Durante {{ dur }} resolverá todas las sumas que pueda. Si se sortea esta ronda para el pago, recibirá 0,50 dólares por cada suma correcta. Las respuestas incorrectas no restan.</p>
+<div class="q">Si resuelve 6 sumas correctamente y se sortea esta ronda, ¿cuánto recibe por ella?</div>
+<label class="opt"><input type="radio" name="comp_r1" value="1"><span>$1,50</span></label>
+<label class="opt"><input type="radio" name="comp_r1" value="2"><span>$3,00</span></label>
+<label class="opt"><input type="radio" name="comp_r1" value="3"><span>$6,00</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Confirmar</button></div>
+</div></div>
+<script>
+conBoton(()=>{
+  const v=val('comp_r1');
+  if(!v)return 'Seleccione una opción.';
+  if(v!=='2'){errorComprension();return 'Respuesta incorrecta. Cada suma correcta paga $0,50. Inténtelo de nuevo.'}
+  return '';
+});
+</script>
+{{ endblock }}

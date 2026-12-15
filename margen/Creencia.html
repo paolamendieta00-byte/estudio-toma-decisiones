@@ -1,0 +1,15 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>¿Dónde cree que se ubicó su puntaje del torneo?</h2>
+<p>Ordenamos de menor a mayor los puntajes que obtuvieron en el torneo {{ personas }} y los dividimos en cuatro grupos del mismo tamaño. Indique en cuál cree que estaría su puntaje. Si acierta, recibe $1 adicional.</p>
+<label class="opt"><input type="radio" name="creencia" value="1"><span>Grupo 1, el 25 % con puntajes más bajos</span></label>
+<label class="opt"><input type="radio" name="creencia" value="2"><span>Grupo 2</span></label>
+<label class="opt"><input type="radio" name="creencia" value="3"><span>Grupo 3</span></label>
+<label class="opt"><input type="radio" name="creencia" value="4"><span>Grupo 4, el 25 % con puntajes más altos</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Confirmar</button></div>
+</div></div>
+<script>conBoton(()=>val('creencia')?'':'Elija un grupo.')</script>
+{{ endblock }}

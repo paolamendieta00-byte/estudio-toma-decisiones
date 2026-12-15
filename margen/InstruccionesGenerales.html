@@ -1,0 +1,14 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Instrucciones generales</h2>
+<p>En este estudio resolverá sumas durante tres rondas de {{ dur }} cada una, sin calculadora. Entre las rondas tomará algunas decisiones y, al final, responderá un breve cuestionario.</p>
+<p>Su pago tiene dos partes. La primera es fija y suma 3 dólares por su asistencia. La segunda depende de lo que ocurra en el estudio. Al final, la computadora elegirá al azar una sola de sus rondas o decisiones y le pagará lo que ganó en ella. Además, recibirá lo que obtenga en una lotería y 1 dólar si acierta una pregunta sobre su desempeño.</p>
+<p>Como no sabe cuál de sus rondas o decisiones se pagará, le conviene tomar cada una como si fuera la que cuenta.</p>
+<p>Antes de cada etapa verá instrucciones en pantalla, que también se leerán en voz alta.</p>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Continuar</button></div>
+</div></div>
+<script>conBoton()</script>
+{{ endblock }}

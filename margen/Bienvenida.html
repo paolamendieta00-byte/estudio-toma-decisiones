@@ -1,0 +1,14 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Bienvenida</h2>
+<p>Gracias por participar. Antes de empezar, indique su sexo. Esta información se usa solo con fines estadísticos y no se mostrará a ninguna otra persona.</p>
+<label class="opt"><input type="radio" name="sexo" value="Mujer"><span>Mujer</span></label>
+<label class="opt"><input type="radio" name="sexo" value="Hombre"><span>Hombre</span></label>
+<label class="opt"><input type="radio" name="sexo" value="Prefiero no responder"><span>Prefiero no responder</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Continuar</button></div>
+</div></div>
+<script>conBoton(()=>val('sexo')?'':'Seleccione una opción.')</script>
+{{ endblock }}

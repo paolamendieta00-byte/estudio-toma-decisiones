@@ -1,0 +1,221 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+<style>
+html,body{background:#fff!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+.top{border-top:10px solid var(--ink);padding:18px 0 14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(26px,3.2vw,38px)}
+.top p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.card{border:2px solid var(--ink);padding:20px;margin-top:10px;background:#fff}
+.lab{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0}
+.setup div{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.setup b{min-height:44px;display:flex;align-items:center;padding:0 10px;border:2px solid var(--ink);color:var(--ink);font-size:16px;font-weight:600}
+.now{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.now h2{font-size:clamp(24px,2.6vw,32px)}
+.clock{font-stretch:112%;font-weight:800;font-size:44px;line-height:1}
+.rail{display:flex;gap:4px;margin:12px 0 10px}
+.rail i{flex:1;height:6px;background:var(--line)}
+.rail i.d{background:var(--ink)}.rail i.c{background:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.stat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.stat b{font-size:18px}
+.room{margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.cell{border:2px solid var(--ink);padding:8px 9px;min-height:80px;display:grid;align-content:space-between;text-align:left;background:#fff;color:var(--ink);font-weight:400;font:inherit;transition:background-color 180ms ease,color 180ms ease}
+.cell b{font-stretch:112%;font-weight:800;font-size:22px;line-height:1}
+.cell span{font-size:12px;line-height:1.25}
+.cell.ok{background:var(--ink);color:#fff}
+.cell.fin{background:var(--panel)}
+.cell.help{background:var(--red);border-color:var(--red);color:#fff;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-top:30px}
+.tabs button{border:0;background:transparent;color:var(--mut);min-height:44px;padding:0 16px;border-bottom:4px solid transparent;margin-bottom:-2px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.pane{padding-top:16px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.t th{font-size:12px;color:var(--mut);font-weight:600}
+.t td.n,.t th.n{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--ink);margin-bottom:16px}
+.kpis div{background:#fff;padding:12px 14px}
+.kpis b{display:block;font-stretch:112%;font-weight:800;font-size:28px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--mut)}
+.bars{display:grid;gap:4px;margin:8px 0 16px}
+.bars div{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.bars s{display:block;height:14px;background:var(--ink);text-decoration:none}
+.bars s.low{background:var(--red)}
+.msg{padding:10px 12px;background:var(--panel);font-size:14px;margin:10px 0}
+.msg.e{background:transparent;border:2px solid var(--red);color:var(--red)}
+.empty{color:var(--mut);padding:18px 0}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>El margen de la derrota: panel del investigador</h1>
+    <p>Usted controla cuándo avanzan los participantes. Quienes terminan una etapa ven una pantalla de espera, y todos inician la siguiente al mismo tiempo cuando usted da la orden.</p>
+  </div>
+</header>
+
+<section class="card" id="setup" hidden>
+  <h2 style="font-size:26px">Preparar la sesión</h2>
+  <div class="setup">
+    <div>Participantes conectados<b id="cfgN"></b></div>
+    <div>Duración de cada ronda<b id="cfgDur"></b></div>
+    <div>Ventana de emparejamiento<b id="cfgVen"></b></div>
+    <div>Emparejamiento<b id="cfgModo"></b></div>
+  </div>
+  <div class="acts">
+    <button type="button" class="btn-m" id="iniciar">Iniciar sesión</button>
+    <span class="sm mut" id="pilotChip"></span>
+  </div>
+  <p class="sm mut" style="margin:10px 0 0">Los participantes ven «La sesión aún no comienza» hasta que usted pulse «Iniciar sesión».</p>
+</section>
+
+<section class="card" id="ctrl" hidden>
+  <div class="now">
+    <div><div class="lab" id="stNum"></div><h2 id="stName"></h2></div>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="stat" id="stat"></div>
+  <div class="acts">
+    <button type="button" class="btn-m" id="adv"></button>
+    <button type="button" class="btn-m alt" id="force">Avanzar a los rezagados</button>
+  </div>
+  <p class="sm mut" id="hint" style="margin:10px 0 0"></p>
+</section>
+
+<div class="room">
+  <div class="lab">Sala</div>
+  <div class="grid" id="grid"></div>
+  <div class="legend"><span><i></i>Trabajando</span><span><i style="background:var(--ink)"></i>Terminó y espera</span><span><i style="background:var(--red);border-color:var(--red)"></i>Pide ayuda (clic para atender)</span></div>
+</div>
+
+<div class="tabs" role="tablist" id="tabs">
+  <button role="tab" type="button" data-tab="datos">Datos</button>
+  <button role="tab" type="button" data-tab="asig">Asignación</button>
+  <button role="tab" type="button" data-tab="pagos">Resumen de pagos</button>
+  <button role="tab" type="button" data-tab="piloto">Datos del piloto</button>
+</div>
+<div class="pane" id="pane" role="tabpanel"></div>
+</div>
+
+<script>
+const el=id=>document.getElementById(id);
+const fmt=x=>'$'+Number(x).toFixed(2).replace('.',',');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null, tab='datos', msg='', paneKey='', confirmF=0;
+
+function pedir(extra){try{liveSend(Object.assign({tipo:'estado'},extra||{}))}catch(_){}}
+function liveRecv(d){
+  if(d.error){msg=d.error}
+  if(d.estado){S=d.estado;render()}
+}
+function mmss(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+function render(){
+  const e=S.etapa, N=S.etapas.length;
+  el('setup').hidden=e!==0; el('ctrl').hidden=e===0;
+  if(e===0){
+    const con=S.celdas.filter(c=>c.estado==='ok').length;
+    el('cfgN').textContent=con+' de '+S.n;
+    el('cfgDur').textContent=S.config.duracion;
+    el('cfgVen').textContent='± '+S.config.ventana+(S.config.ventana===1?' suma':' sumas');
+    el('cfgModo').textContent=S.config.modo;
+    el('pilotChip').textContent='Piloto: '+(S.piloto.fuente==='subido'?'datos cargados':'datos de piloto.csv')+', '+S.piloto.n+' personas';
+  }else{
+    const fin=e===N, left=S.n-S.hechos;
+    el('stNum').textContent='Etapa '+e+' de '+N;
+    el('stName').textContent=S.etapas[e-1];
+    el('clock').textContent=S.tarea&&S.reloj!==null?mmss(S.reloj):'';
+    el('rail').innerHTML=S.etapas.map((s,i)=>'<i class="'+(i<e-1?'d':i===e-1?'c':'')+'" title="'+esc(s)+'"></i>').join('');
+    el('stat').innerHTML=fin?'<span><b>'+S.n+'</b> participantes, pagos listos para entregar</span>':
+      '<span><b>'+S.hechos+'</b> de '+S.n+' terminaron</span>'+(S.ayuda?'<span style="color:var(--red)"><b>'+S.ayuda+'</b> piden ayuda</span>':'')+(S.tarea?'<span>La ronda termina sola al acabar el tiempo</span>':'');
+    const a=el('adv'), f=el('force');
+    if(fin){a.hidden=true;f.hidden=true;el('hint').textContent='La sesión terminó. Revise el resumen de pagos para entregar el efectivo.'}
+    else{
+      a.hidden=false; f.hidden=S.tarea||!left;
+      a.disabled=left>0;
+      a.textContent=left?'Esperando a '+left+(left===1?' participante':' participantes'):'Avanzar a: '+S.etapas[e];
+      if(Date.now()>confirmF)f.textContent='Avanzar a los rezagados';
+      el('hint').textContent=left?(S.tarea?'Nadie puede avanzar hasta que termine el tiempo.':S.ayuda?'Haga clic en los cubículos en rojo para atender a quien no supera la pregunta de comprensión.':'Los participantes que terminan ven una pantalla de espera hasta que usted dé la orden.'):'Todos terminaron. Lea en voz alta la siguiente pantalla después de avanzar.';
+    }
+  }
+  el('grid').innerHTML=S.celdas.length?S.celdas.map(c=>'<button type="button" class="cell '+c.estado+'" data-id="'+c.id+'" aria-label="Cubículo '+esc(c.cub)+': '+esc(c.texto)+'"><b>'+esc(c.cub)+'</b><span>'+esc(c.texto)+'</span></button>').join(''):'<p class="mut" style="grid-column:1/-1;margin:0">Todavía no hay participantes conectados.</p>';
+  renderPane();
+}
+
+const T={
+ datos:()=>{
+  const r=S.datos;
+  if(!r.length)return '<p class="empty">Los datos aparecerán cuando los participantes se conecten.</p>';
+  return '<div class="acts" style="margin:0 0 12px"><button type="button" class="btn-m alt" data-copy="datos">Copiar datos (CSV)</button><span class="sm mut" id="cpy"></span></div><div class="scroll"><table class="t"><thead><tr><th>Cub.</th><th>Sexo</th><th class="n">Ronda 1</th><th>Elección inicial</th><th class="n">Lotería</th><th class="n">Torneo</th><th class="n">Rival</th><th>Resultado</th><th>Condición</th><th>Ronda 3</th><th class="n">Creencia</th><th class="n">Ronda 3</th></tr></thead><tbody>'+
+  r.map(p=>'<tr><td>'+esc(p.cub)+'</td><td>'+(esc(p.sexo)||'—')+'</td><td class="n">'+p.s1+'</td><td>'+esc(p.ch1)+'</td><td class="n">'+p.lot+'</td><td class="n">'+p.s2+'</td><td class="n">'+p.rival+'</td><td>'+esc(p.tipo)+'</td><td>'+p.cond+'</td><td>'+esc(p.ch3)+'</td><td class="n">'+p.bel+'</td><td class="n">'+p.s3+'</td></tr>').join('')+'</tbody></table></div>';
+ },
+ asig:()=>{
+  const a=S.asig;
+  if(!a)return '<p class="empty">La condición se asigna por sorteo cuando todos terminan el torneo. Aparecerá aquí al pasar a los resultados.</p>';
+  const lab={};
+  return '<div class="kpis"><div><b>'+a.t0+'</b><span>T0, solo resultado</span></div><div><b>'+a.t1+'</b><span>T1, resultado y margen</span></div><div><b>'+a.estrecha+'</b><span>derrotas por poco</span></div><div><b>'+a.amplia+'</b><span>derrotas por mucho</span></div></div>'+
+  '<p class="sm mut">En cada bloque de sexo y tipo de resultado, la mitad recibe cada condición. Si el bloque es impar, la condición del último se sortea.'+(a.piloto?' En la sesión piloto todos ven la versión T0.':'')+'</p><div class="scroll"><table class="t"><thead><tr><th>Sexo</th><th>Bloque</th><th class="n">T0</th><th class="n">T1</th></tr></thead><tbody>'+
+  a.filas.map(x=>'<tr><td>'+esc(x.sexo)+'</td><td>'+esc(x.bloque)+'</td><td class="n">'+x.t0+'</td><td class="n">'+x.t1+'</td></tr>').join('')+'</tbody></table></div>';
+ },
+ pagos:()=>{
+  const P=S.pagos;
+  if(!P)return '<p class="empty">El resumen se genera al pasar a la pantalla de pago, al final de la sesión.</p>';
+  if(!P.length)return '<p class="empty">No hay pagos calculados.</p>';
+  const ts=P.map(p=>p.tot),tot=ts.reduce((a,b)=>a+b,0);
+  return '<div class="kpis"><div><b>'+fmt(tot)+'</b><span>Total a entregar</span></div><div><b>'+fmt(tot/P.length)+'</b><span>Pago promedio</span></div><div><b>'+fmt(Math.min(...ts))+'</b><span>Pago mínimo</span></div><div><b>'+fmt(Math.max(...ts))+'</b><span>Pago máximo</span></div></div>'+
+  '<div class="acts" style="margin:0 0 12px"><button type="button" class="btn-m alt" data-copy="pagos">Copiar resumen (CSV)</button><span class="sm mut" id="cpy"></span></div><div class="scroll"><table class="t"><thead><tr><th>Cub.</th><th>Decisión sorteada</th><th class="n">Monto</th><th class="n">Asistencia</th><th>Lotería</th><th class="n">Monto</th><th class="n">Creencia</th><th class="n">Total</th></tr></thead><tbody>'+
+  P.map(p=>'<tr><td>'+esc(p.cub)+'</td><td>'+esc(p.dn)+'</td><td class="n">'+fmt(p.dv)+'</td><td class="n">'+fmt(p.asis)+'</td><td>'+p.lot+', '+esc(p.coin)+'</td><td class="n">'+fmt(p.lv)+'</td><td class="n">'+fmt(p.bv)+'</td><td class="n"><b>'+fmt(p.tot)+'</b></td></tr>').join('')+
+  '</tbody><tfoot><tr><td colspan="7"><b>Total</b></td><td class="n"><b>'+fmt(tot)+'</b></td></tr></tfoot></table></div>';
+ },
+ piloto:()=>{
+  const p=S.piloto, mx=Math.max(1,...p.barras.map(b=>b[1]));
+  return '<div class="kpis"><div><b>'+p.n+'</b><span>personas en el piloto</span></div><div><b>'+p.pct+' %</b><span>de derrotas serían por poco con ± '+p.ventana+'</span></div><div><b>'+p.pocos+'</b><span>puntajes con menos de 5 rivales</span></div></div>'+
+  (p.modo_piloto?'<p class="msg">Esta es una sesión piloto: los rivales se sortean entre los participantes de esta sala. Estos datos solo sirven de referencia.</p>':'')+
+  '<p class="msg">'+(p.fuente==='subido'?'Datos cargados de <b>'+esc(p.nombre)+'</b> para esta sesión.':'Se están usando los datos del archivo piloto.csv del proyecto. Cuando tenga los reales, súbalos aquí.')+'</p>'+
+  '<div class="acts"><label class="sm" style="display:grid;gap:4px;font-weight:600">Subir CSV del piloto (columnas r1 y torneo)<input type="file" id="csv" accept=".csv,text/csv"></label>'+
+  (p.fuente==='subido'?'<button type="button" class="btn-m alt" id="usearch">Volver al archivo del proyecto</button>':'')+'<button type="button" class="btn-m alt" data-copy="plantilla">Copiar plantilla</button><span class="sm mut" id="cpy"></span></div>'+
+  (msg?'<p class="msg e">'+esc(msg)+'</p>':'')+
+  '<div class="lab" style="margin-top:18px">Rivales posibles por puntaje de la ronda 1 (ventana ± '+p.ventana+'); en rojo, menos de 5</div><div class="bars">'+
+  p.barras.map(c=>'<div><span>'+c[0]+'</span><s class="'+(c[1]<5?'low':'')+'" style="width:'+(100*c[1]/mx)+'%"></s><span>'+c[1]+'</span></div>').join('')+'</div>';
+ }
+};
+function renderPane(){
+  for(const b of el('tabs').children)b.setAttribute('aria-selected',b.dataset.tab===tab);
+  const html=T[tab]();
+  if(html===paneKey)return;
+  if(tab==='piloto'&&document.activeElement&&document.activeElement.id==='csv')return;
+  paneKey=html;el('pane').innerHTML=html;
+}
+
+el('iniciar').onclick=()=>pedir({tipo:'iniciar'});
+el('adv').onclick=()=>{if(S)pedir({tipo:'avanzar',desde:S.etapa})};
+el('force').onclick=()=>{
+  if(Date.now()<confirmF){confirmF=0;pedir({tipo:'forzar',desde:S.etapa});return}
+  confirmF=Date.now()+4000;el('force').textContent='¿Seguro? Haga clic otra vez';
+};
+el('grid').addEventListener('click',e=>{const c=e.target.closest('.cell.help');if(c)pedir({tipo:'atender',id:+c.dataset.id})});
+el('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;msg='';paneKey='';if(S)renderPane()}});
+el('pane').addEventListener('change',e=>{
+  if(e.target.id!=='csv'||!e.target.files[0])return;
+  const f=e.target.files[0];
+  f.text().then(t=>{msg='';paneKey='';pedir({tipo:'piloto',texto:t,nombre:f.name})}).catch(()=>{msg='No se pudo leer el archivo.';paneKey='';renderPane()});
+});
+el('pane').addEventListener('click',e=>{
+  if(e.target.id==='usearch'){msg='';paneKey='';pedir({tipo:'usar_archivo'});return}
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  let txt='';
+  if(b.dataset.copy==='plantilla')txt='r1,torneo\n8,9\n10,10\n';
+  if(b.dataset.copy==='datos')txt='cubiculo,sexo,ronda1,eleccion_inicial,loteria,torneo,rival,margen,resultado,condicion,eleccion_ronda3,creencia,ronda3\n'+S.datos.map(p=>[p.cub,p.sexo,p.s1,p.ch1,p.lot,p.s2,p.rival,p.margen,p.tipo_cod,p.cond,p.ch3,p.bel,p.s3].join(',')).join('\n');
+  if(b.dataset.copy==='pagos')txt='cubiculo,decision,monto_decision,asistencia,loteria,moneda,monto_loteria,creencia,total\n'+(S.pagos||[]).map(p=>[p.cub,p.dn,p.dv.toFixed(2),Number(p.asis).toFixed(2),p.lot,p.coin,p.lv.toFixed(2),p.bv.toFixed(2),p.tot.toFixed(2)].join(',')).join('\n');
+  const ok=()=>{const c=el('cpy');if(c)c.textContent='Copiado al portapapeles.'}, no=()=>{const c=el('cpy');if(c)c.textContent='El navegador no permitió copiar.'};
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(_){no()}
+});
+document.addEventListener('DOMContentLoaded',()=>{pedir();setInterval(()=>pedir(),1000)});
+</script>
+{{ endblock }}

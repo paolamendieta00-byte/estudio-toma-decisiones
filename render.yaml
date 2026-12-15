@@ -1,0 +1,18 @@
+# Configuración para publicar el experimento gratis en Render (render.com).
+# En Render: New > Blueprint > elegir el repositorio. Pedirá la contraseña de administrador.
+services:
+  - type: web
+    name: margen-derrota
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: otree prodserver1of2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: OTREE_PRODUCTION
+        value: "1"
+      - key: OTREE_AUTH_LEVEL
+        value: DEMO
+      - key: OTREE_ADMIN_PASSWORD
+        sync: false

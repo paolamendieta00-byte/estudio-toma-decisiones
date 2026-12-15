@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{ static 'global/margen.css' }}">
+<script>
+  function val(n){const x=document.querySelector('input[name="'+n+'"]:checked');return x?x.value:null}
+  function enviar(){document.getElementById('form').submit()}
+  function errorMsg(t){document.getElementById('err').textContent=t}
+  function conBoton(check){
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('go').addEventListener('click',()=>{
+        const e=check?check():'';
+        if(e){errorMsg(e);return}
+        document.getElementById('go').disabled=true;enviar();
+      });
+    });
+  }
+  function errorComprension(){try{liveSend({tipo:"error"})}catch(_){}}
+  function liveRecv(d){}
+</script>

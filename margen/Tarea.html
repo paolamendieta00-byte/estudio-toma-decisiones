@@ -1,0 +1,24 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>{{ titulo }}</h2>
+<p>{{ regla }}</p>
+<div class="tmr"><span class="otree-timer__time-left" id="tm"></span></div>
+<div class="big" id="sum">&nbsp;</div>
+<input class="ans" id="ans" type="number" inputmode="numeric" autocomplete="off" aria-label="Respuesta">
+<p style="margin-top:14px">Sumas correctas: <b id="ok">0</b></p>
+<p class="sm mut">Escriba el resultado y presione Enter. No se permite calculadora.</p>
+</div></div>
+<script>
+  const campo=document.getElementById('ans');
+  function liveRecv(d){document.getElementById('sum').textContent=d.problema.replaceAll(' + ',' + ')+' =';document.getElementById('ok').textContent=d.correctas}
+  document.addEventListener('DOMContentLoaded',()=>{liveSend({tipo:'inicio'});campo.focus({preventScroll:true})});
+  campo.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    e.preventDefault();
+    if(campo.value.trim()==='')return;
+    liveSend({tipo:'respuesta',valor:campo.value});campo.value='';
+  });
+</script>
+{{ endblock }}

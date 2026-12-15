@@ -1,0 +1,17 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Su pago</h2>
+{{ if listo }}
+<div class="scroll"><table class="pay"><tbody>
+<tr><td>Asistencia</td><td class="n">{{ asistencia }}</td></tr>
+<tr><td>Decisión sorteada: {{ decision }}</td><td class="n">{{ pago_decision }}</td></tr>
+<tr><td>Lotería {{ loteria }}, salió {{ moneda }}</td><td class="n">{{ pago_loteria }}</td></tr>
+<tr><td>Pregunta sobre su ubicación</td><td class="n">{{ pago_creencia }}</td></tr>
+</tbody></table></div>
+<p class="big">{{ total }}</p>
+{{ endif }}
+<p>Permanezca en su lugar. Le llamaremos por su número de cubículo para entregarle su pago.</p>
+</div></div>
+{{ endblock }}

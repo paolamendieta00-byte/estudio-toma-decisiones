@@ -1,0 +1,1 @@
+Carpeta de archivos estáticos de oTree. Debe existir aunque esté vacía.

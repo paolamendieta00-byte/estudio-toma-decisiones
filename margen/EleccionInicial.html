@@ -1,0 +1,25 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Su puntaje en la ronda 1 fue de {{ player.s1 }} {{ if player.s1 == 1 }}suma{{ else }}sumas{{ endif }}</h2>
+<p>No habrá una nueva ronda de sumas en este paso. Elija cómo prefiere que se pague ese mismo puntaje si se sortea esta decisión.</p>
+<label class="opt"><input type="radio" name="eleccion_inicial" value="pieza"><span><b>Pago por pieza.</b> Recibe $0,50 por cada suma correcta.</span></label>
+<label class="opt"><input type="radio" name="eleccion_inicial" value="comparar"><span><b>Comparación.</b> Su puntaje se compara con el de {{ rival }}. Si su puntaje es mayor, recibe $1 por suma correcta; si no, no recibe pago por esta decisión.</span></label>
+<div class="q">Si elige la comparación, resolvió 6 sumas y la otra persona resolvió 5, ¿cuánto recibe?</div>
+<label class="opt"><input type="radio" name="comp_inicial" value="1"><span>$0</span></label>
+<label class="opt"><input type="radio" name="comp_inicial" value="2"><span>$3,00</span></label>
+<label class="opt"><input type="radio" name="comp_inicial" value="3"><span>$6,00</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Confirmar</button></div>
+</div></div>
+<script>
+conBoton(()=>{
+  if(!val('eleccion_inicial'))return 'Elija una forma de pago.';
+  const v=val('comp_inicial');
+  if(!v)return 'Seleccione una opción.';
+  if(v!=='3'){errorComprension();return 'Respuesta incorrecta. Si su puntaje es mayor, recibe $1 por cada suma correcta.'}
+  return '';
+});
+</script>
+{{ endblock }}

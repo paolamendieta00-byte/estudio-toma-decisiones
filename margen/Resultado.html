@@ -1,0 +1,11 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Resultado del torneo</h2>
+<div class="res">{{ for l in lineas }}<p>{{ l }}</p>{{ endfor }}</div>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Continuar</button></div>
+</div></div>
+<script>conBoton()</script>
+{{ endblock }}

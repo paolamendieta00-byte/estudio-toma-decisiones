@@ -1,0 +1,13 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Ronda 3: elija cómo se le pagará</h2>
+<p>En la ronda 3 resolverá sumas durante otros {{ dur }}. Antes de empezar, elija la forma de pago.</p>
+<label class="opt"><input type="radio" name="eleccion_r3" value="pieza"><span><b>Pago por pieza.</b> $0,50 por cada suma correcta.</span></label>
+<label class="opt"><input type="radio" name="eleccion_r3" value="torneo"><span><b>Torneo.</b> Su puntaje se compara con el de {{ rival_r3 }}. Si su puntaje es mayor, recibe $1 por suma correcta; si no, no recibe pago por esta ronda.</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Confirmar</button></div>
+</div></div>
+<script>conBoton(()=>val('eleccion_r3')?'':'Elija una forma de pago.')</script>
+{{ endblock }}

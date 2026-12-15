@@ -1,0 +1,22 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<div class="wait">
+<div class="dots"><i></i><i></i><i></i></div>
+{{ if inicio }}
+<h2>La sesión aún no comienza</h2>
+<p class="mut">Espere las indicaciones de la persona que dirige la sesión.</p>
+{{ else }}
+<h2>Por favor, espere</h2>
+<p class="mut">Espere a que los demás participantes terminen. La sesión continuará cuando el investigador lo indique.</p>
+{{ endif }}
+</div>
+</div></div>
+<script>
+  let enviado=false;
+  function liveRecv(d){if(d.liberar&&!enviado){enviado=true;enviar()}}
+  function preguntar(){try{liveSend({tipo:'estado'})}catch(_){}}
+  document.addEventListener('DOMContentLoaded',()=>{preguntar();setInterval(preguntar,1500)});
+</script>
+{{ endblock }}

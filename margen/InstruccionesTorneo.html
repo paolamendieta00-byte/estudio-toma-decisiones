@@ -1,0 +1,23 @@
+{{ block content }}
+{{ include 'margen/Comun.html' }}
+{{ include 'margen/Barra.html' }}
+<div class="mon"><div class="scr in">
+<h2>Ronda 2: torneo</h2>
+<p>En esta ronda su puntaje se comparará con el de {{ rival }}. Esa persona realizó la misma tarea con las mismas reglas. No conocerá su identidad.</p>
+<p>Si resuelve más sumas que esa persona, recibe $1 por cada suma correcta. Si resuelve menos, no recibe pago por esta ronda. Si empatan, la computadora decide al azar quién gana.</p>
+<div class="q">Si resuelve 9 sumas y la otra persona resolvió 10, ¿cuánto recibe por esta ronda?</div>
+<label class="opt"><input type="radio" name="comp_torneo" value="1"><span>$0</span></label>
+<label class="opt"><input type="radio" name="comp_torneo" value="2"><span>$4,50</span></label>
+<label class="opt"><input type="radio" name="comp_torneo" value="3"><span>$9,00</span></label>
+<p class="err" id="err"></p>
+<div class="go"><button type="button" class="btn-m" id="go">Confirmar</button></div>
+</div></div>
+<script>
+conBoton(()=>{
+  const v=val('comp_torneo');
+  if(!v)return 'Seleccione una opción.';
+  if(v!=='1'){errorComprension();return 'Respuesta incorrecta. Solo recibe pago si su puntaje es mayor.'}
+  return '';
+});
+</script>
+{{ endblock }}
